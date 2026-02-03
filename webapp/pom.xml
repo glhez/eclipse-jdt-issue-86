@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.github.glhez.bugtrackers.jdt86</groupId>
+    <artifactId>jdt86.debug-parent</artifactId>
+    <version>${revision}</version>
+    <relativePath>../parent</relativePath>
+  </parent>
+
+  <artifactId>jdt86.debug-webapp</artifactId>
+  <packaging>war</packaging>
+
+  <properties>
+    <m2eclipse.wtp.contextRoot>/cxf</m2eclipse.wtp.contextRoot>
+  </properties>
+
+  <dependencies>
+    <!-- spotless:off -->
+    <dependency> <groupId>jakarta.servlet</groupId>     <artifactId>jakarta.servlet-api</artifactId>   <scope>provided</scope> </dependency>
+    <dependency> <groupId>com.sun.xml.ws</groupId>      <artifactId>jaxws-rt</artifactId>              <scope>provided</scope> </dependency>
+    <dependency> <groupId>org.springframework</groupId> <artifactId>spring-webmvc</artifactId>         </dependency>
+    <dependency> <groupId>org.apache.cxf</groupId>      <artifactId>cxf-rt-frontend-jaxws</artifactId> </dependency>
+    <dependency> <groupId>org.apache.cxf</groupId>      <artifactId>cxf-rt-ws-security</artifactId>
+      <exclusions>
+        <exclusion> <groupId>org.opensaml</groupId>                 <artifactId>opensaml-saml-impl</artifactId>         </exclusion>
+        <exclusion> <groupId>org.cryptacular</groupId>              <artifactId>cryptacular</artifactId>                </exclusion>
+        <exclusion> <groupId>joda-time</groupId>                    <artifactId>joda-time</artifactId>                  </exclusion>
+        <exclusion> <groupId>org.opensaml</groupId>                 <artifactId>opensaml-xacml-impl</artifactId>        </exclusion>
+        <exclusion> <groupId>org.opensaml</groupId>                 <artifactId>opensaml-xacml-saml-impl</artifactId>   </exclusion>
+        <exclusion> <groupId>org.jasypt</groupId>                   <artifactId>jasypt</artifactId>                     </exclusion>
+        <exclusion> <groupId>org.apache.geronimo.javamail</groupId> <artifactId>geronimo-javamail_1.4_mail</artifactId> </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency> <groupId>org.apache.cxf</groupId>                     <artifactId>cxf-rt-transports-http</artifactId> </dependency>
+    <dependency> <groupId>org.apache.logging.log4j</groupId>           <artifactId>log4j-jcl</artifactId>              </dependency>
+    <dependency> <groupId>org.apache.logging.log4j</groupId>           <artifactId>log4j-jul</artifactId>              </dependency>
+    <dependency> <groupId>org.apache.logging.log4j</groupId>           <artifactId>log4j-1.2-api</artifactId>          </dependency>
+    <dependency> <groupId>org.apache.logging.log4j</groupId>           <artifactId>log4j-slf4j2-impl</artifactId>      </dependency>
+    <dependency> <groupId>org.apache.logging.log4j</groupId>           <artifactId>log4j-api</artifactId>              </dependency>
+    <dependency> <groupId>com.github.glhez.bugtrackers.jdt86</groupId> <artifactId>jdt86.debug-jaxb</artifactId>         </dependency>
+    <!-- spotless:on -->
+  </dependencies>
+</project>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jxb:bindings xmlns:jxb="https://jakarta.ee/xml/ns/jaxb"
+              xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
+              xsi:schemaLocation="https://jakarta.ee/xml/ns/jaxb https://jakarta.ee/xml/ns/jaxb/bindingschema_3_0.xsd"
+              jxb:extensionBindingPrefixes="xjc"
+              version="3.0"
+>
+  <jxb:bindings schemaLocation="schema.xsd" node="/xsd:schema">
+    <jxb:bindings scd="x-schema::tns" xmlns:tns="http://glhez.github.com/eclipse-jdt-issue-86.git/jaxb" if-exists="true">
+      <jxb:schemaBindings>
+        <jxb:package name="com.github.glhez.bugtrackers.jdt86.jaxb" />
+      </jxb:schemaBindings>
+    </jxb:bindings>
+  </jxb:bindings>
+</jxb:bindings>

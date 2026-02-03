@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.github.glhez.parent</groupId>
+    <artifactId>java-21</artifactId>
+    <version>110</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.github.glhez.bugtrackers.jdt86</groupId>
+  <artifactId>jdt86.debug-parent</artifactId>
+  <version>${revision}</version>
+  <packaging>pom</packaging>
+
+  <properties>
+    <revision>1.0.0-SNAPSHOT</revision>
+
+    <dep.angus-activation.version>2.0.3</dep.angus-activation.version>
+    <dep.cxf-bom.version>4.1.4</dep.cxf-bom.version>
+    <dep.jakarta.activation-api.version>2.1.4</dep.jakarta.activation-api.version>
+    <dep.jakarta.annotation-api.version>3.0.0</dep.jakarta.annotation-api.version>
+    <dep.jakarta.servlet-api.version>6.1.0</dep.jakarta.servlet-api.version>
+    <dep.jakarta.xml.bind-api.version>4.0.4</dep.jakarta.xml.bind-api.version>
+    <dep.jakarta.xml.soap-api.version>3.0.2</dep.jakarta.xml.soap-api.version>
+    <dep.jaxb-runtime.version>4.0.6</dep.jaxb-runtime.version>
+    <dep.jaxb-xjc.version>4.0.6</dep.jaxb-xjc.version>
+    <dep.jaxws-rt.version>4.0.3</dep.jaxws-rt.version>
+    <dep.slf4j-bom.version>2.0.17</dep.slf4j-bom.version>
+    <dep.spring-framework-bom.version>7.0.3</dep.spring-framework-bom.version>
+
+    <!-- plugin versions (alpha order) -->
+    <plg.jaxb2.version>4.0.12</plg.jaxb2.version>
+    <plg.jaxws.version>2.6</plg.jaxws.version>
+    <plg.cxf-codegen.version>4.1.4</plg.cxf-codegen.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- spotless:off -->
+      <dependency> <groupId>org.springframework</groupId>          <artifactId>spring-framework-bom</artifactId>   <version>${dep.spring-framework-bom.version}</version>   <type>pom</type>        <scope>import</scope> </dependency>
+      <dependency> <groupId>org.slf4j</groupId>                    <artifactId>slf4j-bom</artifactId>              <version>${dep.slf4j-bom.version}</version>              <type>pom</type>        <scope>import</scope> </dependency>
+      <dependency> <groupId>org.apache.cxf</groupId>               <artifactId>cxf-bom</artifactId>                <version>${dep.cxf-bom.version}</version>                <type>pom</type>        <scope>import</scope> </dependency>
+      <dependency> <groupId>jakarta.servlet</groupId>              <artifactId>jakarta.servlet-api</artifactId>    <version>${dep.jakarta.servlet-api.version}</version>    <scope>provided</scope> </dependency>
+      <dependency> <groupId>jakarta.xml.bind</groupId>             <artifactId>jakarta.xml.bind-api</artifactId>   <version>${dep.jakarta.xml.bind-api.version}</version>   </dependency>
+      <dependency> <groupId>com.sun.xml.bind</groupId>             <artifactId>jaxb-xjc</artifactId>               <version>${dep.jaxb-xjc.version}</version>               </dependency>
+      <dependency> <groupId>org.glassfish.jaxb</groupId>           <artifactId>jaxb-runtime</artifactId>           <version>${dep.jaxb-runtime.version}</version>           <scope>runtime</scope>  </dependency>
+      <dependency> <groupId>org.eclipse.angus</groupId>            <artifactId>angus-activation</artifactId>       <version>${dep.angus-activation.version}</version>       </dependency>
+      <dependency> <groupId>jakarta.xml.soap</groupId>             <artifactId>jakarta.xml.soap-api</artifactId>   <version>${dep.jakarta.xml.soap-api.version}</version>   </dependency>
+      <dependency> <groupId>com.sun.xml.ws</groupId>               <artifactId>jaxws-rt</artifactId>               <version>${dep.jaxws-rt.version}</version>               </dependency>
+      <dependency> <groupId>jakarta.activation</groupId>           <artifactId>jakarta.activation-api</artifactId> <version>${dep.jakarta.activation-api.version}</version> </dependency>
+      <dependency> <groupId>org.jboss.logging</groupId>            <artifactId>jboss-logging</artifactId>          <version>${dep.jboss-logging.version}</version>          </dependency>
+      <dependency> <groupId>org.springframework</groupId>          <artifactId>spring-core</artifactId>            <version>${dep.spring-framework-bom.version}</version>
+        <exclusions>
+          <exclusion> <groupId>org.springframework</groupId> <artifactId>spring-jcl</artifactId> </exclusion>
+        </exclusions>
+      </dependency>
+      <dependency> <groupId>jakarta.annotation</groupId>                 <artifactId>jakarta.annotation-api</artifactId> <version>${dep.jakarta.annotation-api.version}</version> </dependency>
+      <dependency> <groupId>jakarta.validation</groupId>                 <artifactId>jakarta.validation-api</artifactId> <version>${dep.jakarta.validation-api.version}</version> </dependency>
+      <dependency> <groupId>com.github.glhez.bugtrackers.jdt86</groupId> <artifactId>jdt86.debug-jaxb</artifactId>         <version>${project.version}</version>                    </dependency>
+      <!-- spotless:on -->
+    </dependencies>
+  </dependencyManagement>
+
+  <repositories>
+    <repository>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+      <id>github-glhez-repository-releases</id>
+      <url>https://glhez.github.io/maven-repository/releases</url>
+    </repository>
+    <repository>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+      <id>github-glhez-repository-snapshots</id>
+      <url>https://glhez.github.io/maven-repository/snapshots</url>
+    </repository>
+  </repositories>
+
+  <pluginRepositories>
+    <pluginRepository>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+      <id>github-glhez-repository-plugin-releases</id>
+      <url>https://glhez.github.io/maven-repository/releases</url>
+    </pluginRepository>
+    <pluginRepository>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+      <id>github-glhez-repository-plugin-snapshots</id>
+      <url>https://glhez.github.io/maven-repository/snapshots</url>
+    </pluginRepository>
+  </pluginRepositories>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>jaxws-maven-plugin</artifactId>
+          <version>${plg.jaxws.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.cxf</groupId>
+          <artifactId>cxf-codegen-plugin</artifactId>
+          <version>${plg.cxf-codegen.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.jvnet.jaxb</groupId>
+          <artifactId>jaxb-maven-plugin</artifactId>
+          <version>${plg.jaxb2.version}</version>
+          <configuration>
+            <encoding>${project.build.sourceEncoding}</encoding>
+            <strict>true</strict>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
