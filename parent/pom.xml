@@ -28,7 +28,7 @@
     <dep.jaxb-xjc.version>4.0.6</dep.jaxb-xjc.version>
     <dep.jaxws-rt.version>4.0.3</dep.jaxws-rt.version>
     <dep.slf4j-bom.version>2.0.17</dep.slf4j-bom.version>
-    <dep.spring-framework-bom.version>7.0.3</dep.spring-framework-bom.version>
+    <dep.spring-framework-bom.version>7.0.8</dep.spring-framework-bom.version>
 
     <!-- plugin versions (alpha order) -->
     <plg.jaxb2.version>4.0.12</plg.jaxb2.version>
